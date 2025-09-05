@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Teachers' Day</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7, #ffdde1);
+      background-size: 400% 400%;
+      animation: gradientBG 10s infinite alternate;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: left; }
+      100% { background-position: right; }
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-top: 50px;
+      text-shadow: 2px 2px 8px #000;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #fff, 0 0 10px #ff69b4, 0 0 20px #ff1493; }
+      to { text-shadow: 0 0 20px #fff, 0 0 30px #ff69b4, 0 0 40px #ff1493; }
+    }
+
+    .quote-box {
+      margin: 40px auto;
+      width: 70%;
+      font-size: 1.5em;
+      background: rgba(0,0,0,0.3);
+      padding: 20px;
+      border-radius: 20px;
+      animation: fadeIn 3s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .image-flowers {
+      margin-top: 30px;
+    }
+
+    .image-flowers img {
+      width: 60%;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255, 20, 147, 0.7);
+      animation: fadeIn 3s;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 15px 30px;
+      font-size: 1.3em;
+      border: none;
+      border-radius: 30px;
+      background: #ff1493;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 15px #ff69b4;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: #ff69b4;
+    }
+
+    #surprise {
+      display: none;
+      font-size: 3em;
+      margin-top: 50px;
+      animation: pop 1.5s ease forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Floating futuristic shapes */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      animation: float 10s infinite ease-in-out;
+    }
+    @keyframes float {
+      from { transform: translateY(100vh) scale(0.5); }
+      to { transform: translateY(-20vh) scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🌸 Welcome Dear Teachers 🌸</h1>
+  
+  <div class="quote-box">
+    "A teacher takes a hand, opens a mind, and touches a heart. 💖"
+  </div>
+
+  <!-- Replaced ASCII flowers with image -->
+  <div class="image-flowers">
+    <img src="teacher.jpg">alt="Happy Teachers Day">
+  </div>
+
+  <button onclick="showSurprise()">Click for Surprise 🎁</button>
+
+  <div id="surprise">🎉 Happy Teachers’ Day 🎉</div>
+
+  <script>
+    function showSurprise() {
+      document.getElementById('surprise').style.display = 'block';
+    }
+
+    // Create floating circles
+    for (let i = 0; i < 15; i++) {
+      let circle = document.createElement("div");
+      circle.className = "circle";
+      circle.style.width = circle.style.height = Math.random() * 80 + 20 + "px";
+      circle.style.left = Math.random() * window.innerWidth + "px";
+      circle.style.animationDuration = Math.random() * 5 + 5 + "s";
+      document.body.appendChild(circle);
+    }
+  </script>
+</body>
+</html>
